@@ -346,11 +346,14 @@ fails.</div>
 <div class="block">Specifies a way to pair up unexpected and missing elements in the message when an assertion
 fails. For example:
 
-<pre><code>assertThat(actualRecords)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-displayingDiffsPairedBy(com.google.common.base.Function)1"><code class="language-java">assertThat(actualRecords)
     .comparingElementsUsing(RECORD_CORRESPONDENCE)
     .displayingDiffsPairedBy(MyRecord::getId)
     .containsExactlyElementsIn(expectedRecords);
 </code></pre>
+</div>
+
 
 <p><b>Important</b>: The {code keyFunction} function must be able to accept both the actual
 and the unexpected elements, i.e. it must satisfy <code>Function&lt;? super A, ?&gt;</code> as well as
@@ -392,11 +395,14 @@ just improves the message if it fails.</div>
 <div class="block">Specifies a way to pair up unexpected and missing elements in the message when an assertion
 fails. For example:
 
-<pre><code>assertThat(actualFoos)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-displayingDiffsPairedBy(com.google.common.base.Function,com.google.common.base.Function)1"><code class="language-java">assertThat(actualFoos)
     .comparingElementsUsing(FOO_BAR_CORRESPONDENCE)
     .displayingDiffsPairedBy(Foo::getId, Bar::getFooId)
     .containsExactlyElementsIn(expectedBar);
 </code></pre>
+</div>
+
 
 <p>On assertions where it makes sense to do so, the elements are paired as follows: the
 unexpected elements are keyed by <code>actualKeyFunction</code>, the missing elements are keyed by

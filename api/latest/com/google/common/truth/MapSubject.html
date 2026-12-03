@@ -604,10 +604,13 @@ key/value pairs at compile time. Please make sure you provide varargs in key/val
 actual values must be of type <code>A</code>, the expected values must be of type <code>E</code>. The
 check is actually executed by continuing the method chain. For example:
 
-<pre><code>assertThat(actualMap)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-comparingValuesUsing(com.google.common.truth.Correspondence)1"><code class="language-java">assertThat(actualMap)
     .comparingValuesUsing(correspondence)
     .containsEntry(expectedKey, expectedValue);
 </code></pre>
+</div>
+
 
 where <code>actualMap</code> is a <code>Map&lt;?, A&gt;</code> (or, more generally, a <code>Map&lt;?, ? extends
 A&gt;</code>), <code>correspondence</code> is a <code>Correspondence&lt;A, E&gt;</code>, and <code>expectedValue</code> is an
@@ -631,10 +634,13 @@ encounter an actual map that is not of type <code>A</code> or an expected value 
 expected values must be of type <code>V</code>. The check is actually executed by continuing the
 method chain. For example:
 
-<pre><code>assertThat(actualMap)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-formattingDiffsUsing(com.google.common.truth.Correspondence.DiffFormatter)1"><code class="language-java">assertThat(actualMap)
     .formattingDiffsUsing(FooTestHelper::formatDiff)
     .containsExactly(key1, foo1, key2, foo2, key3, foo3);
 </code></pre>
+</div>
+
 
 where <code>actualMap</code> is a <code>Map&lt;?, Foo&gt;</code> (or, more generally, a <code>Map&lt;?, ? extends
 Foo&gt;</code>), <code>FooTestHelper.formatDiff</code> is a static method taking two <code>Foo</code> arguments

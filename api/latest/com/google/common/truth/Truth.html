@@ -134,21 +134,27 @@ assertions.
 
 <p>Compare these example JUnit assertions...
 
-<pre><code>assertEquals(b, a);
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.Truth1"><code class="language-java">assertEquals(b, a);
 assertTrue(c);
 assertTrue(d.contains(a));
 assertTrue(d.contains(a) &amp;&amp; d.contains(b));
 assertTrue(d.contains(a) || d.contains(b) || d.contains(c));
 </code></pre>
+</div>
+
 
 ...to their Truth equivalents...
 
-<pre><code>assertThat(a).isEqualTo(b);
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.Truth2"><code class="language-java">assertThat(a).isEqualTo(b);
 assertThat(c).isTrue();
 assertThat(d).contains(a);
 assertThat(d).containsAtLeast(a, b);
 assertThat(d).containsAnyOf(a, b, c);
 </code></pre>
+</div>
+
 
 <p>Advantages of Truth:
 
@@ -509,11 +515,13 @@ exception, we suggest <a href="https://junit.org/junit4/javadoc/latest/org/junit
 assertFailsWith</code></a> (<code>kotlin.test</code>), or similar functionality from your testing library
 of choice.
 
-<pre>
-InvocationTargetException expected =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-assertThat(java.lang.Throwable)1"><code class="language-java">InvocationTargetException expected =
     assertThrows(InvocationTargetException.class, () -&gt; method.invoke(null));
 assertThat(expected).hasCauseThat().isInstanceOf(IOException.class);
-</pre></div>
+</code></pre>
+</div>
+</div>
 </div>
 </section>
 </li>

@@ -399,8 +399,11 @@ under test) are compared to expected elements using a <a href="Correspondence.ht
 values to correspond if they are finite values within <code>tolerance</code> of each other. The
 check is actually executed by continuing the method chain. For example:
 
-<pre><code>assertThat(actualFloatArray).usingTolerance(1.0e-5f).contains(3.14159f);
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-usingTolerance(double)1"><code class="language-java">assertThat(actualFloatArray).usingTolerance(1.0e-5f).contains(3.14159f);
 </code></pre>
+</div>
+
 
 <ul>
   <li>It does not consider values to correspond if either value is infinite or NaN.
@@ -435,8 +438,11 @@ code under test is specified as either copying a value without modification from
 returning a well-defined literal or constant value. The check is actually executed by
 continuing the method chain. For example:
 
-<pre><code>assertThat(actualFloatArray).usingExactEquality().contains(3.14159f);
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-usingExactEquality()1"><code class="language-java">assertThat(actualFloatArray).usingExactEquality().contains(3.14159f);
 </code></pre>
+</div>
+
 
 <p>For convenience, some subsequent methods accept expected values as <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class in java.lang" class="external-link"><code>Number</code></a> instances.
 These numbers must be either of type <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Float.html" title="class in java.lang" class="external-link"><code>Float</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class in java.lang" class="external-link"><code>Integer</code></a>, or <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Long.html" title="class in java.lang" class="external-link"><code>Long</code></a>, and if

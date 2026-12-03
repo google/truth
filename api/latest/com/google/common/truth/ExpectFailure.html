@@ -112,7 +112,8 @@ plus a utility to assert about parts of the resulting failure messages.
 
 <p>Usage:
 
-<pre><code>  AssertionError e =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.ExpectFailure1"><code class="language-java">  AssertionError e =
       expectFailure(whenTesting -&gt; whenTesting.that(cancelButton).isVisible());
   assertThat(e).factKeys().containsExactly("expected to be visible");
 
@@ -123,18 +124,22 @@ private static AssertionError expectFailure(
   return expectFailureAbout(uiElements(), assertionCallback);
 }
 </code></pre>
+</div>
+
 
 <a href="ExpectFailure.html" title="class in com.google.common.truth"><code>ExpectFailure</code></a> also supports a legacy approach, which we no longer recommend now that all
 Truth users can use lambdas. That approach is based on the JUnit <code>@Rule</code> system:
 
-<pre>
-<code>@Rule public final ExpectFailure expectFailure = new ExpectFailure();</code>
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.ExpectFailure2"><code class="language-java">@Rule public final ExpectFailure expectFailure = new ExpectFailure();
 
-<code>...
+...
 
     expectFailure.whenTesting().about(uiElements()).that(cancelButton).isVisible();
     assertThat(expectFailure.getFailure()).factKeys().containsExactly("expected to be visible");
 </code></pre>
+</div>
+
 
 <p><code>ExpectFailure</code> is similar to JUnit's <code>assertThrows</code> (<a href="https://junit.org/junit4/javadoc/latest/org/junit/Assert.html#assertThrows%28java.lang.Class,%20org.junit.function.ThrowingRunnable%29">JUnit
 4</a>, <a href="https://docs.junit.org/current/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html#assertThrows(java.lang.Class,org.junit.jupiter.api.function.Executable)">JUnit

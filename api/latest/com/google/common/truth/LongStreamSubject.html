@@ -129,10 +129,13 @@ intend to leave the stream un-consumed or if the stream is <i>very</i> large or 
 instead first collect the contents of the stream into a collection and then assert directly on
 that. For example:
 
-<pre><code>List&lt;Integer&gt; list = makeStream().map(...).filter(...).boxed().collect(toImmutableList());
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.LongStreamSubject1"><code class="language-java">List&lt;Long&gt; list = makeStream().map(...).filter(...).boxed().collect(toImmutableList());
 assertThat(list).contains(5L);
 assertThat(list).doesNotContain(2L);
 </code></pre>
+</div>
+
 
 <p>For very large or infinite streams, you may want to first <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#limit(long)" class="external-link">limit</a> the
 stream before asserting on it.</div>

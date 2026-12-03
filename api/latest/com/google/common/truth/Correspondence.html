@@ -278,13 +278,17 @@ In particular, if your predicate is an instance method reference on the actual v
 
 <p>Example using an instance method reference:
 
-<pre><code>static final Correspondence&lt;String, String&gt; CONTAINS_SUBSTRING =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-from(com.google.common.truth.Correspondence.BinaryPredicate,java.lang.String)1"><code class="language-java">static final Correspondence&lt;String, String&gt; CONTAINS_SUBSTRING =
     Correspondence.from(String::contains, "contains");
 </code></pre>
+</div>
+
 
 <p>Example using a static method reference:
 
-<pre><code>class MyRecordTestHelper {
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-from(com.google.common.truth.Correspondence.BinaryPredicate,java.lang.String)2"><code class="language-java">class MyRecordTestHelper {
   static final Correspondence&lt;MyRecord, MyRecord&gt; EQUIVALENCE =
       Correspondence.from(MyRecordTestHelper::recordsEquivalent, "is equivalent to");
   static boolean recordsEquivalent(MyRecord actual, MyRecord expected) {
@@ -292,12 +296,17 @@ In particular, if your predicate is an instance method reference on the actual v
   }
 }
 </code></pre>
+</div>
+
 
 <p>Example using a lambda:
 
-<pre><code>static final Correspondence&lt;Object, Class&lt;?&gt;&gt; INSTANCE_OF =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-from(com.google.common.truth.Correspondence.BinaryPredicate,java.lang.String)3"><code class="language-java">static final Correspondence&lt;Object, Class&lt;?&gt;&gt; INSTANCE_OF =
     Correspondence.from((obj, clazz) -&gt; clazz.isInstance(obj), "is an instance of");
-</code></pre></div>
+</code></pre>
+</div>
+</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>predicate</code> - a <a href="Correspondence.BinaryPredicate.html" title="interface in com.google.common.truth"><code>Correspondence.BinaryPredicate</code></a> taking an actual and expected value (in that order)
@@ -333,14 +342,20 @@ transforms a null input to a null output.
 
 <p>Example:
 
-<pre><code>static final Correspondence&lt;MyRecord, Integer&gt; HAS_ID =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-transforming(com.google.common.base.Function,java.lang.String)1"><code class="language-java">static final Correspondence&lt;MyRecord, Integer&gt; HAS_ID =
     Correspondence.transforming(MyRecord::getId, "has an ID of");
 </code></pre>
+</div>
+
 
 This can be used as follows:
 
-<pre><code>assertThat(myRecords).comparingElementsUsing(HAS_ID).containsExactly(123, 456, 789);
-</code></pre></div>
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-transforming(com.google.common.base.Function,java.lang.String)2"><code class="language-java">assertThat(myRecords).comparingElementsUsing(HAS_ID).containsExactly(123, 456, 789);
+</code></pre>
+</div>
+</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>actualTransform</code> - a <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Function.html" title="interface in com.google.common.base" class="external-link"><code>Function</code></a> taking an actual value and returning a new value
@@ -381,14 +396,20 @@ provide the same argument twice.
 
 <p>Example:
 
-<pre><code>static final Correspondence&lt;MyRequest, MyResponse&gt; SAME_IDS =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-transforming(com.google.common.base.Function,com.google.common.base.Function,java.lang.String)1"><code class="language-java">static final Correspondence&lt;MyRequest, MyResponse&gt; SAME_IDS =
     Correspondence.transforming(MyRequest::getId, MyResponse::getId, "has the same ID as");
 </code></pre>
+</div>
+
 
 This can be used as follows:
 
-<pre><code>assertThat(myResponses).comparingElementsUsing(SAME_IDS).containsExactlyElementsIn(myRequests);
-</code></pre></div>
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-transforming(com.google.common.base.Function,com.google.common.base.Function,java.lang.String)2"><code class="language-java">assertThat(myResponses).comparingElementsUsing(SAME_IDS).containsExactlyElementsIn(myRequests);
+</code></pre>
+</div>
+</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>actualTransform</code> - a <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Function.html" title="interface in com.google.common.base" class="external-link"><code>Function</code></a> taking an actual value and returning a new value
@@ -442,7 +463,8 @@ instead of throwing.
 
 <p>Example:
 
-<pre><code>class MyRecordTestHelper {
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-formattingDiffsUsing(com.google.common.truth.Correspondence.DiffFormatter)1"><code class="language-java">class MyRecordTestHelper {
   static final Correspondence&lt;MyRecord, MyRecord&gt; EQUIVALENCE =
       Correspondence.from(MyRecordTestHelper::recordsEquivalent, "is equivalent to")
           .formattingDiffsUsing(MyRecordTestHelper::formatRecordDiff);
@@ -453,7 +475,9 @@ instead of throwing.
     // code to format the diff between the records
   }
 }
-</code></pre></div>
+</code></pre>
+</div>
+</div>
 </div>
 </section>
 </li>
@@ -502,17 +526,23 @@ the stage, rather than accumulating exceptions through the multiple stages.
 
 <p>Suppose that we have the correspondence
 
-<pre><code>static final Correspondence&lt;String, String&gt; CASE_INSENSITIVE_EQUALITY =
-    Correspondence.from(String::equalsIgnoreCase, "equals ignoring case"</code>
-}</pre>
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-compare(A,E)1"><code class="language-java">static final Correspondence&lt;String, String&gt; CASE_INSENSITIVE_EQUALITY =
+    Correspondence.from(String::equalsIgnoreCase, "equals ignoring case");
+</code></pre>
+</div>
+
 
 whose <code>compare</code> method throws <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class in java.lang" class="external-link"><code>NullPointerException</code></a> if the actual value is null.
 The assertion
 
-<pre><code>assertThat(asList(null, "xyz", "abc", "def"))
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-compare(A,E)2"><code class="language-java">assertThat(asList(null, "xyz", "abc", "def"))
     .comparingElementsUsing(CASE_INSENSITIVE_EQUALITY)
     .containsExactly("ABC", "DEF", "GHI", "JKL");
 </code></pre>
+</div>
+
 
 may fail saying that the actual iterable contains unexpected values <code>null</code> and <code>
 xyz</code> and is missing values corresponding to <code>GHI</code> and <code>JKL</code>, which is what it would
@@ -522,17 +552,23 @@ propagate to the caller, or than failing with only a description of the exceptio
 
 <p>However, the assertions
 
-<pre><code>assertThat(asList(null, "xyz", "abc", "def"))
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-compare(A,E)3"><code class="language-java">assertThat(asList(null, "xyz", "abc", "def"))
     .comparingElementsUsing(CASE_INSENSITIVE_EQUALITY)
     .doesNotContain("MNO");
 </code></pre>
+</div>
+
 
 and
 
-<pre><code>assertThat(asList(null, "xyz", "abc", "def"))
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-compare(A,E)4"><code class="language-java">assertThat(asList(null, "xyz", "abc", "def"))
     .comparingElementsUsing(CASE_INSENSITIVE_EQUALITY)
     .doesNotContain(null);
 </code></pre>
+</div>
+
 
 must both fail citing the exception, even though they would pass if the <code>compare</code> method
 returned false. (Note that, in the latter case at least, it is likely that the test author's

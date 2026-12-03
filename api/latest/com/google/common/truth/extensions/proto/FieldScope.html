@@ -112,9 +112,12 @@ FieldScopes.ignoringFields(MyMessage.X_FIELD_NUMBER)</code>.
 <p>All inclusion and exclusion operations on message-type fields are recursive, but may be
 overridden by subsequent operations. In this way, a complex <code>FieldScope</code> such as:
 
-<pre><code>FieldScopes.ignoringFields(A.B_FIELD_NUMBER)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.extensions.proto.FieldScope1"><code class="language-java">FieldScopes.ignoringFields(A.B_FIELD_NUMBER)
     .allowingFieldDescriptors(B.getDescriptor().findFieldByName("flag"))
 </code></pre>
+</div>
+
 
 ...will match all fields on A, except fields on the message type B, but including B's flag field.
 Thus, two messages of type A will compare equal even if their sub messages of type B are

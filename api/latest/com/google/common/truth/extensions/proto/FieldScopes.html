@@ -249,7 +249,8 @@ statement. Often, <code>message</code> is the expected half of a comparison abou
 
 <p>Example usage:
 
-<pre><code>Foo actual = Foo.newBuilder().setBar(3).setBaz(4).build();
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-fromSetFields(com.google.protobuf.Message)1"><code class="language-java">Foo actual = Foo.newBuilder().setBar(3).setBaz(4).build();
 Foo expected = Foo.newBuilder().setBar(3).setBaz(5).build();
 // Fails, because actual.getBaz() != expected.getBaz().
 assertThat(actual).isEqualTo(expected);
@@ -257,20 +258,24 @@ assertThat(actual).isEqualTo(expected);
 Foo scope = Foo.newBuilder().setBar(2).build();
 // Succeeds, because only the field 'bar' is compared.
 assertThat(actual).withPartialScope(FieldScopes.fromSetFields(scope)).isEqualTo(expected);
-
 </code></pre>
+</div>
+
 
 <p>The returned <a href="FieldScope.html" title="class in com.google.common.truth.extensions.proto"><code>FieldScope</code></a> does not respect repeated field indices nor map keys. For
 example, if the provided message sets different field values for different elements of a
 repeated field, like so:
 
-<pre><code>sub_message: {
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-fromSetFields(com.google.protobuf.Message)2"><code class="language-java">sub_message: {
   foo: "foo"
 }
 sub_message: {
   bar: "bar"
 }
 </code></pre>
+</div>
+
 
 <p>The <a href="FieldScope.html" title="class in com.google.common.truth.extensions.proto"><code>FieldScope</code></a> will contain <code>sub_message.foo</code> and <code>sub_message.bar</code> for
 *all* repeated <code>sub_messages</code>, including those beyond index 1.</div>
@@ -292,7 +297,8 @@ statement. Often, <code>message</code> is the expected half of a comparison abou
 
 <p>Example usage:
 
-<pre><code>Foo actual = Foo.newBuilder().setBar(3).setBaz(4).build();
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-fromSetFields(com.google.protobuf.Message,com.google.protobuf.TypeRegistry,com.google.protobuf.ExtensionRegistry)1"><code class="language-java">Foo actual = Foo.newBuilder().setBar(3).setBaz(4).build();
 Foo expected = Foo.newBuilder().setBar(3).setBaz(5).build();
 // Fails, because actual.getBaz() != expected.getBaz().
 assertThat(actual).isEqualTo(expected);
@@ -300,20 +306,24 @@ assertThat(actual).isEqualTo(expected);
 Foo scope = Foo.newBuilder().setBar(2).build();
 // Succeeds, because only the field 'bar' is compared.
 assertThat(actual).withPartialScope(FieldScopes.fromSetFields(scope)).isEqualTo(expected);
-
 </code></pre>
+</div>
+
 
 <p>The returned <a href="FieldScope.html" title="class in com.google.common.truth.extensions.proto"><code>FieldScope</code></a> does not respect repeated field indices nor map keys. For
 example, if the provided message sets different field values for different elements of a
 repeated field, like so:
 
-<pre><code>sub_message: {
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-fromSetFields(com.google.protobuf.Message,com.google.protobuf.TypeRegistry,com.google.protobuf.ExtensionRegistry)2"><code class="language-java">sub_message: {
   foo: "foo"
 }
 sub_message: {
   bar: "bar"
 }
 </code></pre>
+</div>
+
 
 <p>The <a href="FieldScope.html" title="class in com.google.common.truth.extensions.proto"><code>FieldScope</code></a> will contain <code>sub_message.foo</code> and <code>sub_message.bar</code> for
 *all* repeated <code>sub_messages</code>, including those beyond index 1.

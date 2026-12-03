@@ -241,12 +241,15 @@ fails.</div>
 <div class="block">Specifies a way to pair up unexpected and missing elements in the message when an assertion
 fails. For example:
 
-<pre><code>assertThat(actualFoos)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-displayingDiffsPairedBy(com.google.common.base.Function)1"><code class="language-java">assertThat(actualFoos)
     .ignoringRepeatedFieldOrder()
     .ignoringFields(Foo.BAR_FIELD_NUMBER)
     .displayingDiffsPairedBy(Foo::getId)
     .containsExactlyElementsIn(expectedFoos);
 </code></pre>
+</div>
+
 
 <p>On assertions where it makes sense to do so, the elements are paired as follows: they are
 keyed by <code>keyFunction</code>, and if an unexpected element and a missing element have the same

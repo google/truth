@@ -91,9 +91,12 @@ initTheme();
 additionally check that the expected elements were present in the order they were passed to the
 previous calls.
 
-<pre><code>assertThat(supportedCharsets).containsExactly("UTF-8", "US-ASCII"); // does not check order
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.Ordered1"><code class="language-java">assertThat(supportedCharsets).containsExactly("UTF-8", "US-ASCII"); // does not check order
 assertThat(supportedCharsets).containsExactly("UTF-8", "US-ASCII").inOrder(); // does check order
-</code></pre></div>
+</code></pre>
+</div>
+</div>
 </div>
 </section>
 <section class="summary">

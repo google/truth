@@ -814,7 +814,8 @@ For example, with <a href="#ignoringRepeatedFieldOrderForValues()"><code>ignorin
 field <code>bar</code>, set inside a repeated message field <code>foo</code>, the following protos will
 all compare equal:
 
-<pre><code>message1: {
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-ignoringRepeatedFieldOrderForValues()1"><code class="language-java">message1: {
   foo: {
     bar: 1
     bar: 2
@@ -847,10 +848,13 @@ message3: {
   }
 }
 </code></pre>
+</div>
+
 
 <p>However, the following message will compare equal to none of these:
 
-<pre><code>message4: {
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-ignoringRepeatedFieldOrderForValues()2"><code class="language-java">message4: {
   foo: {
     bar: 1
     bar: 3
@@ -861,6 +865,8 @@ message3: {
   }
 }
 </code></pre>
+</div>
+
 
 <p>This setting does not apply to map fields, for which field order is always ignored. The
 serialization order of map fields is undefined, and it may change from runtime to runtime.</div>

@@ -903,8 +903,11 @@ that each element in the iterable is greater than or equal to the element that p
 The actual elements must be of type <code>A</code>, the expected elements must be of type <code>E</code>.
 The check is actually executed by continuing the method chain. For example:
 
-<pre><code>assertThat(actualIterable).comparingElementsUsing(correspondence).contains(expected);
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-comparingElementsUsing(com.google.common.truth.Correspondence)1"><code class="language-java">assertThat(actualIterable).comparingElementsUsing(correspondence).contains(expected);
 </code></pre>
+</div>
+
 
 where <code>actualIterable</code> is an <code>Iterable&lt;A&gt;</code> (or, more generally, an <code>
 Iterable&lt;? extends A&gt;</code>), <code>correspondence</code> is a <code>Correspondence&lt;A, E&gt;</code>, and <code>
@@ -927,11 +930,14 @@ actual and expected elements must be of type <code>T</code>. The check is actual
 continuing the method chain. You may well want to use <a href="IterableSubject.UsingCorrespondence.html#displayingDiffsPairedBy(com.google.common.base.Function)"><code>IterableSubject.UsingCorrespondence.displayingDiffsPairedBy(Function)</code></a> to specify how the elements should be paired up
 for diffing. For example:
 
-<pre><code>assertThat(actualFoos)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-formattingDiffsUsing(com.google.common.truth.Correspondence.DiffFormatter)1"><code class="language-java">assertThat(actualFoos)
     .formattingDiffsUsing(FooTestHelper::formatDiff)
     .displayingDiffsPairedBy(Foo::getId)
     .containsExactly(foo1, foo2, foo3);
 </code></pre>
+</div>
+
 
 where <code>actualFoos</code> is an <code>Iterable&lt;Foo&gt;</code>, <code>FooTestHelper.formatDiff</code> is a
 static method taking two <code>Foo</code> arguments and returning a <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link"><code>String</code></a>, <code>

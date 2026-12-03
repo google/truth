@@ -109,14 +109,16 @@ assertions"; however, soft assertions are not safe for concurrent use.)
 
 <p>Usage:
 
-<pre>
-<code>@Rule public final Expect expect = Expect.create();</code>
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.Expect1"><code class="language-java">@Rule public final Expect expect = Expect.create();
 
-<code>...</code>
+...
 
-<code>  expect.that(results).containsExactly(...);</code>
-<code>  expect.that(errors).isEmpty();</code>
-</pre>
+  expect.that(results).containsExactly(...);
+  expect.that(errors).isEmpty();
+</code></pre>
+</div>
+
 
 If both of the assertions above fail, the test will fail with an exception that contains
 information about both.

@@ -99,15 +99,19 @@ testing.
 
 <p>For example:
 
-<pre><code>import static com.google.common.truth.Truth.assertThat;
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.TruthJUnit1"><code class="language-java">import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.TruthJUnit.assume;
 
-@Test public void testFoosAgainstBars() {
+@Test
+public void testFoosAgainstBars() {
   assume().that(foo).isNotNull();
   assume().that(bar).isNotNull();
   assertThat(foo.times(bar)).isEqualTo(blah);
 }
-</code></pre></div>
+</code></pre>
+</div>
+</div>
 </div>
 </section>
 <section class="summary">

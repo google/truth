@@ -113,11 +113,13 @@ exception, we suggest <a href="https://junit.org/junit4/javadoc/latest/org/junit
 assertFailsWith</code></a> (<code>kotlin.test</code>), or similar functionality from your testing library of
 choice.
 
-<pre>
-InvocationTargetException expected =
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-com.google.common.truth.ThrowableSubject1"><code class="language-java">InvocationTargetException expected =
     assertThrows(InvocationTargetException.class, () -&gt; method.invoke(null));
 assertThat(expected).hasCauseThat().isInstanceOf(IOException.class);
-</pre></div>
+</code></pre>
+</div>
+</div>
 </div>
 </section>
 <section class="summary">

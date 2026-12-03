@@ -638,10 +638,13 @@ key/value pairs at compile time. Please make sure you provide varargs in key/val
 The actual values must be of type <code>A</code>, and the expected values must be of type <code>E</code>.
 The check is actually executed by continuing the method chain. For example:
 
-<pre><code>assertThat(actualMultimap)
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-comparingValuesUsing(com.google.common.truth.Correspondence)1"><code class="language-java">assertThat(actualMultimap)
     .comparingValuesUsing(correspondence)
     .containsEntry(expectedKey, expectedValue);
 </code></pre>
+</div>
+
 
 where <code>actualMultimap</code> is a <code>Multimap&lt;?, A&gt;</code> (or, more generally, a <code>
 Multimap&lt;?, ? extends A&gt;</code>), <code>correspondence</code> is a <code>Correspondence&lt;A, E&gt;</code>, and
