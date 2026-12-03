@@ -49,11 +49,11 @@ import org.objectweb.asm.Type;
  *
  * <p>For example, suppose that the test contains:
  *
- * <pre>{@code
+ * {@snippet :
  * assertThat(logService.fetchLogMessages(startDate, endDate))
  *     .containsExactly(message1, message2)
  *     .inOrder();
- * }</pre>
+ * }
  *
  * If either {@code containsExactly} or {@code inOrder} fails, {@code ActualValueInference} reports
  * (if the rest of the test method is simple enough to analyze easily) that the user passed {@code

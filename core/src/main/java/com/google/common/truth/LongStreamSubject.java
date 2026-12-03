@@ -40,11 +40,11 @@ import org.jspecify.annotations.Nullable;
  * instead first collect the contents of the stream into a collection and then assert directly on
  * that. For example:
  *
- * <pre>{@code
- * List<Integer> list = makeStream().map(...).filter(...).boxed().collect(toImmutableList());
+ * {@snippet :
+ * List<Long> list = makeStream().map(...).filter(...).boxed().collect(toImmutableList());
  * assertThat(list).contains(5L);
  * assertThat(list).doesNotContain(2L);
- * }</pre>
+ * }
  *
  * <p>For very large or infinite streams, you may want to first {@linkplain Stream#limit limit} the
  * stream before asserting on it.

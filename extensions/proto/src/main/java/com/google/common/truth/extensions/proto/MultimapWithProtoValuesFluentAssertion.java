@@ -115,7 +115,7 @@ public interface MultimapWithProtoValuesFluentAssertion<M extends Message> {
    * field {@code bar}, set inside a repeated message field {@code foo}, the following protos will
    * all compare equal:
    *
-   * <pre>{@code
+   * {@snippet :
    * message1: {
    *   foo: {
    *     bar: 1
@@ -148,11 +148,11 @@ public interface MultimapWithProtoValuesFluentAssertion<M extends Message> {
    *     bar: 1
    *   }
    * }
-   * }</pre>
+   * }
    *
    * <p>However, the following message will compare equal to none of these:
    *
-   * <pre>{@code
+   * {@snippet :
    * message4: {
    *   foo: {
    *     bar: 1
@@ -163,7 +163,7 @@ public interface MultimapWithProtoValuesFluentAssertion<M extends Message> {
    *     bar: 4
    *   }
    * }
-   * }</pre>
+   * }
    *
    * <p>This setting does not apply to map fields, for which field order is always ignored. The
    * serialization order of map fields is undefined, and it may change from runtime to runtime.

@@ -557,11 +557,11 @@ public class MapSubject extends Subject {
    * actual values must be of type {@code A}, the expected values must be of type {@code E}. The
    * check is actually executed by continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualMap)
    *     .comparingValuesUsing(correspondence)
    *     .containsEntry(expectedKey, expectedValue);
-   * }</pre>
+   * }
    *
    * where {@code actualMap} is a {@code Map<?, A>} (or, more generally, a {@code Map<?, ? extends
    * A>}), {@code correspondence} is a {@code Correspondence<A, E>}, and {@code expectedValue} is an
@@ -586,11 +586,11 @@ public class MapSubject extends Subject {
    * expected values must be of type {@code V}. The check is actually executed by continuing the
    * method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualMap)
    *     .formattingDiffsUsing(FooTestHelper::formatDiff)
    *     .containsExactly(key1, foo1, key2, foo2, key3, foo3);
-   * }</pre>
+   * }
    *
    * where {@code actualMap} is a {@code Map<?, Foo>} (or, more generally, a {@code Map<?, ? extends
    * Foo>}), {@code FooTestHelper.formatDiff} is a static method taking two {@code Foo} arguments

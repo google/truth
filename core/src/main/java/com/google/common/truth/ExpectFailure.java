@@ -35,7 +35,7 @@ import org.junit.runners.model.Statement;
  *
  * <p>Usage:
  *
- * <pre>{@code
+ * {@snippet :
  *   AssertionError e =
  *       expectFailure(whenTesting -> whenTesting.that(cancelButton).isVisible());
  *   assertThat(e).factKeys().containsExactly("expected to be visible");
@@ -46,19 +46,19 @@ import org.junit.runners.model.Statement;
  *     SimpleSubjectBuilderCallback<UiElementSubject, UiElement> assertionCallback) {
  *   return expectFailureAbout(uiElements(), assertionCallback);
  * }
- * }</pre>
+ * }
  *
  * {@link ExpectFailure} also supports a legacy approach, which we no longer recommend now that all
  * Truth users can use lambdas. That approach is based on the JUnit {@code @Rule} system:
  *
- * <pre>
- * {@code @Rule public final ExpectFailure expectFailure = new ExpectFailure();}
+ * {@snippet :
+ * @Rule public final ExpectFailure expectFailure = new ExpectFailure();
  *
- * {@code ...
+ * ...
  *
  *     expectFailure.whenTesting().about(uiElements()).that(cancelButton).isVisible();
  *     assertThat(expectFailure.getFailure()).factKeys().containsExactly("expected to be visible");
- * }</pre>
+ * }
  *
  * <p>{@code ExpectFailure} is similar to JUnit's {@code assertThrows} (<a
  * href="https://junit.org/junit4/javadoc/latest/org/junit/Assert.html#assertThrows%28java.lang.Class,%20org.junit.function.ThrowingRunnable%29">JUnit

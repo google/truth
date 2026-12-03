@@ -20,10 +20,10 @@ package com.google.common.truth;
  * additionally check that the expected elements were present in the order they were passed to the
  * previous calls.
  *
- * <pre>{@code
+ * {@snippet :
  * assertThat(supportedCharsets).containsExactly("UTF-8", "US-ASCII"); // does not check order
  * assertThat(supportedCharsets).containsExactly("UTF-8", "US-ASCII").inOrder(); // does check order
- * }</pre>
+ * }
  */
 public interface Ordered {
 

@@ -89,9 +89,9 @@ public final class PrimitiveFloatArraySubject extends Subject {
    * values to correspond if they are finite values within {@code tolerance} of each other. The
    * check is actually executed by continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualFloatArray).usingTolerance(1.0e-5f).contains(3.14159f);
-   * }</pre>
+   * }
    *
    * <ul>
    *   <li>It does not consider values to correspond if either value is infinite or NaN.
@@ -162,9 +162,9 @@ public final class PrimitiveFloatArraySubject extends Subject {
    * returning a well-defined literal or constant value. The check is actually executed by
    * continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualFloatArray).usingExactEquality().contains(3.14159f);
-   * }</pre>
+   * }
    *
    * <p>For convenience, some subsequent methods accept expected values as {@link Number} instances.
    * These numbers must be either of type {@link Float}, {@link Integer}, or {@link Long}, and if

@@ -90,9 +90,9 @@ public final class PrimitiveDoubleArraySubject extends Subject {
    * values to correspond if they are finite values within {@code tolerance} of each other. The
    * check is actually executed by continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualDoubleArray).usingTolerance(1.0e-5).contains(3.14159);
-   * }</pre>
+   * }
    *
    * <ul>
    *   <li>It does not consider values to correspond if either value is infinite or NaN.
@@ -156,9 +156,9 @@ public final class PrimitiveDoubleArraySubject extends Subject {
    * returning a well-defined literal or constant value. The check is actually executed by
    * continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualDoubleArray).usingExactEquality().contains(3.14159);
-   * }</pre>
+   * }
    *
    * <p>For convenience, some subsequent methods accept expected values as {@link Number} instances.
    * These numbers must be either of type {@link Double}, {@link Float}, {@link Integer}, or {@link

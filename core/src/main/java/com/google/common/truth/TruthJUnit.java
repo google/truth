@@ -25,18 +25,18 @@ import org.junit.AssumptionViolatedException;
  *
  * <p>For example:
  *
- * <pre>{@code
+ * {@snippet :
  * import static com.google.common.truth.Truth.assertThat;
  * import static com.google.common.truth.TruthJUnit.assume;
  *
- * @Test public void testFoosAgainstBars() {
+ * @Test
+ * public void testFoosAgainstBars() {
  *   assume().that(foo).isNotNull();
  *   assume().that(bar).isNotNull();
  *   assertThat(foo.times(bar)).isEqualTo(blah);
  * }
- * }</pre>
+ * }
  */
-
 @com.google.common.annotations.GwtIncompatible("JUnit4")
 public final class TruthJUnit {
   @SuppressWarnings("ConstantCaseForConstants") // Despite the "Builder" name, it's not mutable.

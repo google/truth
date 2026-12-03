@@ -35,10 +35,10 @@ import com.google.protobuf.Descriptors.FieldDescriptor;
  * <p>All inclusion and exclusion operations on message-type fields are recursive, but may be
  * overridden by subsequent operations. In this way, a complex {@code FieldScope} such as:
  *
- * <pre>{@code
+ * {@snippet :
  * FieldScopes.ignoringFields(A.B_FIELD_NUMBER)
  *     .allowingFieldDescriptors(B.getDescriptor().findFieldByName("flag"))
- * }</pre>
+ * }
  *
  * ...will match all fields on A, except fields on the message type B, but including B's flag field.
  * Thus, two messages of type A will compare equal even if their sub messages of type B are

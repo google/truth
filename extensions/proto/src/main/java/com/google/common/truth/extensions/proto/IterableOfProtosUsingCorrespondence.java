@@ -31,13 +31,13 @@ public interface IterableOfProtosUsingCorrespondence<M extends Message> {
    * Specifies a way to pair up unexpected and missing elements in the message when an assertion
    * fails. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualFoos)
    *     .ignoringRepeatedFieldOrder()
    *     .ignoringFields(Foo.BAR_FIELD_NUMBER)
    *     .displayingDiffsPairedBy(Foo::getId)
    *     .containsExactlyElementsIn(expectedFoos);
-   * }</pre>
+   * }
    *
    * <p>On assertions where it makes sense to do so, the elements are paired as follows: they are
    * keyed by {@code keyFunction}, and if an unexpected element and a missing element have the same

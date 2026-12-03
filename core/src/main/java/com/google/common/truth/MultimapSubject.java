@@ -581,11 +581,11 @@ public class MultimapSubject extends Subject {
    * The actual values must be of type {@code A}, and the expected values must be of type {@code E}.
    * The check is actually executed by continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualMultimap)
    *     .comparingValuesUsing(correspondence)
    *     .containsEntry(expectedKey, expectedValue);
-   * }</pre>
+   * }
    *
    * where {@code actualMultimap} is a {@code Multimap<?, A>} (or, more generally, a {@code
    * Multimap<?, ? extends A>}), {@code correspondence} is a {@code Correspondence<A, E>}, and

@@ -35,7 +35,7 @@ public final class FieldScopes {
    *
    * <p>Example usage:
    *
-   * <pre>{@code
+   * {@snippet :
    * Foo actual = Foo.newBuilder().setBar(3).setBaz(4).build();
    * Foo expected = Foo.newBuilder().setBar(3).setBaz(5).build();
    * // Fails, because actual.getBaz() != expected.getBaz().
@@ -44,21 +44,20 @@ public final class FieldScopes {
    * Foo scope = Foo.newBuilder().setBar(2).build();
    * // Succeeds, because only the field 'bar' is compared.
    * assertThat(actual).withPartialScope(FieldScopes.fromSetFields(scope)).isEqualTo(expected);
-   *
-   * }</pre>
+   * }
    *
    * <p>The returned {@link FieldScope} does not respect repeated field indices nor map keys. For
    * example, if the provided message sets different field values for different elements of a
    * repeated field, like so:
    *
-   * <pre>{@code
+   * {@snippet :
    * sub_message: {
    *   foo: "foo"
    * }
    * sub_message: {
    *   bar: "bar"
    * }
-   * }</pre>
+   * }
    *
    * <p>The {@link FieldScope} will contain {@code sub_message.foo} and {@code sub_message.bar} for
    * *all* repeated {@code sub_messages}, including those beyond index 1.
@@ -82,7 +81,7 @@ public final class FieldScopes {
    *
    * <p>Example usage:
    *
-   * <pre>{@code
+   * {@snippet :
    * Foo actual = Foo.newBuilder().setBar(3).setBaz(4).build();
    * Foo expected = Foo.newBuilder().setBar(3).setBaz(5).build();
    * // Fails, because actual.getBaz() != expected.getBaz().
@@ -91,21 +90,20 @@ public final class FieldScopes {
    * Foo scope = Foo.newBuilder().setBar(2).build();
    * // Succeeds, because only the field 'bar' is compared.
    * assertThat(actual).withPartialScope(FieldScopes.fromSetFields(scope)).isEqualTo(expected);
-   *
-   * }</pre>
+   * }
    *
    * <p>The returned {@link FieldScope} does not respect repeated field indices nor map keys. For
    * example, if the provided message sets different field values for different elements of a
    * repeated field, like so:
    *
-   * <pre>{@code
+   * {@snippet :
    * sub_message: {
    *   foo: "foo"
    * }
    * sub_message: {
    *   bar: "bar"
    * }
-   * }</pre>
+   * }
    *
    * <p>The {@link FieldScope} will contain {@code sub_message.foo} and {@code sub_message.bar} for
    * *all* repeated {@code sub_messages}, including those beyond index 1.

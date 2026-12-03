@@ -980,9 +980,9 @@ public class IterableSubject extends Subject {
    * The actual elements must be of type {@code A}, the expected elements must be of type {@code E}.
    * The check is actually executed by continuing the method chain. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualIterable).comparingElementsUsing(correspondence).contains(expected);
-   * }</pre>
+   * }
    *
    * where {@code actualIterable} is an {@code Iterable<A>} (or, more generally, an {@code
    * Iterable<? extends A>}), {@code correspondence} is a {@code Correspondence<A, E>}, and {@code
@@ -1006,12 +1006,12 @@ public class IterableSubject extends Subject {
    * UsingCorrespondence#displayingDiffsPairedBy} to specify how the elements should be paired up
    * for diffing. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualFoos)
    *     .formattingDiffsUsing(FooTestHelper::formatDiff)
    *     .displayingDiffsPairedBy(Foo::getId)
    *     .containsExactly(foo1, foo2, foo3);
-   * }</pre>
+   * }
    *
    * where {@code actualFoos} is an {@code Iterable<Foo>}, {@code FooTestHelper.formatDiff} is a
    * static method taking two {@code Foo} arguments and returning a {@link String}, {@code
@@ -1106,12 +1106,12 @@ public class IterableSubject extends Subject {
      * Specifies a way to pair up unexpected and missing elements in the message when an assertion
      * fails. For example:
      *
-     * <pre>{@code
+     * {@snippet :
      * assertThat(actualRecords)
      *     .comparingElementsUsing(RECORD_CORRESPONDENCE)
      *     .displayingDiffsPairedBy(MyRecord::getId)
      *     .containsExactlyElementsIn(expectedRecords);
-     * }</pre>
+     * }
      *
      * <p><b>Important</b>: The {code keyFunction} function must be able to accept both the actual
      * and the unexpected elements, i.e. it must satisfy {@code Function<? super A, ?>} as well as
@@ -1153,12 +1153,12 @@ public class IterableSubject extends Subject {
      * Specifies a way to pair up unexpected and missing elements in the message when an assertion
      * fails. For example:
      *
-     * <pre>{@code
+     * {@snippet :
      * assertThat(actualFoos)
      *     .comparingElementsUsing(FOO_BAR_CORRESPONDENCE)
      *     .displayingDiffsPairedBy(Foo::getId, Bar::getFooId)
      *     .containsExactlyElementsIn(expectedBar);
-     * }</pre>
+     * }
      *
      * <p>On assertions where it makes sense to do so, the elements are paired as follows: the
      * unexpected elements are keyed by {@code actualKeyFunction}, the missing elements are keyed by

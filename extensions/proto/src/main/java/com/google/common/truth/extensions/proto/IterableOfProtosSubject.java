@@ -109,13 +109,13 @@ public class IterableOfProtosSubject<M extends Message> extends IterableSubject 
    * Specifies a way to pair up unexpected and missing elements in the message when an assertion
    * fails. For example:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(actualFoos)
    *     .ignoringRepeatedFieldOrder()
    *     .ignoringFields(Foo.BAR_FIELD_NUMBER)
    *     .displayingDiffsPairedBy(Foo::getId)
    *     .containsExactlyElementsIn(expectedFoos);
-   * }</pre>
+   * }
    *
    * <p>On assertions where it makes sense to do so, the elements are paired as follows: they are
    * keyed by {@code keyFunction}, and if an unexpected element and a missing element have the same
@@ -231,7 +231,7 @@ public class IterableOfProtosSubject<M extends Message> extends IterableSubject 
    * bar}, set inside a repeated message field {@code foo}, the following protos will all compare
    * equal:
    *
-   * <pre>{@code
+   * {@snippet :
    * message1: {
    *   foo: {
    *     bar: 1
@@ -264,11 +264,11 @@ public class IterableOfProtosSubject<M extends Message> extends IterableSubject 
    *     bar: 1
    *   }
    * }
-   * }</pre>
+   * }
    *
    * <p>However, the following message will compare equal to none of these:
    *
-   * <pre>{@code
+   * {@snippet :
    * message4: {
    *   foo: {
    *     bar: 1
@@ -279,7 +279,7 @@ public class IterableOfProtosSubject<M extends Message> extends IterableSubject 
    *     bar: 4
    *   }
    * }
-   * }</pre>
+   * }
    *
    * <p>This setting does not apply to map fields, for which field order is always ignored. The
    * serialization order of map fields is undefined, and it may change from runtime to runtime.

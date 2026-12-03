@@ -28,11 +28,11 @@ import org.jspecify.annotations.Nullable;
  * assertFailsWith}</a> ({@code kotlin.test}), or similar functionality from your testing library of
  * choice.
  *
- * <pre>
+ * {@snippet :
  * InvocationTargetException expected =
  *     assertThrows(InvocationTargetException.class, () -> method.invoke(null));
  * assertThat(expected).hasCauseThat().isInstanceOf(IOException.class);
- * </pre>
+ * }
  */
 public class ThrowableSubject extends Subject {
   private final @Nullable Throwable actual;

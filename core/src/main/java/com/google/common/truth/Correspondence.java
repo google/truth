@@ -81,14 +81,14 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *
    * <p>Example using an instance method reference:
    *
-   * <pre>{@code
+   * {@snippet :
    * static final Correspondence<String, String> CONTAINS_SUBSTRING =
    *     Correspondence.from(String::contains, "contains");
-   * }</pre>
+   * }
    *
    * <p>Example using a static method reference:
    *
-   * <pre>{@code
+   * {@snippet :
    * class MyRecordTestHelper {
    *   static final Correspondence<MyRecord, MyRecord> EQUIVALENCE =
    *       Correspondence.from(MyRecordTestHelper::recordsEquivalent, "is equivalent to");
@@ -96,14 +96,14 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *     // code to check whether records should be considered equivalent for testing purposes
    *   }
    * }
-   * }</pre>
+   * }
    *
    * <p>Example using a lambda:
    *
-   * <pre>{@code
+   * {@snippet :
    * static final Correspondence<Object, Class<?>> INSTANCE_OF =
    *     Correspondence.from((obj, clazz) -> clazz.isInstance(obj), "is an instance of");
-   * }</pre>
+   * }
    *
    * @param predicate a {@link BinaryPredicate} taking an actual and expected value (in that order)
    *     and returning whether the actual value corresponds to the expected value in some way
@@ -180,16 +180,16 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *
    * <p>Example:
    *
-   * <pre>{@code
+   * {@snippet :
    * static final Correspondence<MyRecord, Integer> HAS_ID =
    *     Correspondence.transforming(MyRecord::getId, "has an ID of");
-   * }</pre>
+   * }
    *
    * This can be used as follows:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(myRecords).comparingElementsUsing(HAS_ID).containsExactly(123, 456, 789);
-   * }</pre>
+   * }
    *
    * @param actualTransform a {@link Function} taking an actual value and returning a new value
    *     which will be compared with an expected value to determine whether they correspond
@@ -225,16 +225,16 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *
    * <p>Example:
    *
-   * <pre>{@code
+   * {@snippet :
    * static final Correspondence<MyRequest, MyResponse> SAME_IDS =
    *     Correspondence.transforming(MyRequest::getId, MyResponse::getId, "has the same ID as");
-   * }</pre>
+   * }
    *
    * This can be used as follows:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(myResponses).comparingElementsUsing(SAME_IDS).containsExactlyElementsIn(myRequests);
-   * }</pre>
+   * }
    *
    * @param actualTransform a {@link Function} taking an actual value and returning a new value
    *     which will be compared with a transformed expected value to determine whether they
@@ -400,7 +400,7 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *
    * <p>Example:
    *
-   * <pre>{@code
+   * {@snippet :
    * class MyRecordTestHelper {
    *   static final Correspondence<MyRecord, MyRecord> EQUIVALENCE =
    *       Correspondence.from(MyRecordTestHelper::recordsEquivalent, "is equivalent to")
@@ -412,7 +412,7 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *     // code to format the diff between the records
    *   }
    * }
-   * }</pre>
+   * }
    */
   public Correspondence<A, E> formattingDiffsUsing(DiffFormatter<? super A, ? super E> formatter) {
     return FormattingDiffs.create(this, formatter);
@@ -515,19 +515,19 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *
    * <p>Suppose that we have the correspondence
    *
-   * <pre>{@code
+   * {@snippet :
    * static final Correspondence<String, String> CASE_INSENSITIVE_EQUALITY =
-   *     Correspondence.from(String::equalsIgnoreCase, "equals ignoring case"}
-   * }</pre>
+   *     Correspondence.from(String::equalsIgnoreCase, "equals ignoring case");
+   * }
    *
    * whose {@code compare} method throws {@link NullPointerException} if the actual value is null.
    * The assertion
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(asList(null, "xyz", "abc", "def"))
    *     .comparingElementsUsing(CASE_INSENSITIVE_EQUALITY)
    *     .containsExactly("ABC", "DEF", "GHI", "JKL");
-   * }</pre>
+   * }
    *
    * may fail saying that the actual iterable contains unexpected values {@code null} and {@code
    * xyz} and is missing values corresponding to {@code GHI} and {@code JKL}, which is what it would
@@ -537,19 +537,19 @@ public abstract class Correspondence<A extends @Nullable Object, E extends @Null
    *
    * <p>However, the assertions
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(asList(null, "xyz", "abc", "def"))
    *     .comparingElementsUsing(CASE_INSENSITIVE_EQUALITY)
    *     .doesNotContain("MNO");
-   * }</pre>
+   * }
    *
    * and
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(asList(null, "xyz", "abc", "def"))
    *     .comparingElementsUsing(CASE_INSENSITIVE_EQUALITY)
    *     .doesNotContain(null);
-   * }</pre>
+   * }
    *
    * must both fail citing the exception, even though they would pass if the {@code compare} method
    * returned false. (Note that, in the latter case at least, it is likely that the test author's

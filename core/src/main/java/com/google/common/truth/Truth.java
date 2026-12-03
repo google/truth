@@ -38,23 +38,23 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Compare these example JUnit assertions...
  *
- * <pre>{@code
+ * {@snippet :
  * assertEquals(b, a);
  * assertTrue(c);
  * assertTrue(d.contains(a));
  * assertTrue(d.contains(a) && d.contains(b));
  * assertTrue(d.contains(a) || d.contains(b) || d.contains(c));
- * }</pre>
+ * }
  *
  * ...to their Truth equivalents...
  *
- * <pre>{@code
+ * {@snippet :
  * assertThat(a).isEqualTo(b);
  * assertThat(c).isTrue();
  * assertThat(d).contains(a);
  * assertThat(d).containsAtLeast(a, b);
  * assertThat(d).containsAnyOf(a, b, c);
- * }</pre>
+ * }
  *
  * <p>Advantages of Truth:
  *
@@ -179,11 +179,11 @@ public final class Truth {
    * assertFailsWith}</a> ({@code kotlin.test}), or similar functionality from your testing library
    * of choice.
    *
-   * <pre>
+   * {@snippet :
    * InvocationTargetException expected =
    *     assertThrows(InvocationTargetException.class, () -> method.invoke(null));
    * assertThat(expected).hasCauseThat().isInstanceOf(IOException.class);
-   * </pre>
+   * }
    */
   public static ThrowableSubject assertThat(@Nullable Throwable actual) {
     return assert_().that(actual);

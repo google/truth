@@ -62,10 +62,10 @@ public final class GuavaOptionalSubject extends Subject {
    *
    * <p>To make more complex assertions on the optional's value, split your assertion in two:
    *
-   * <pre>{@code
+   * {@snippet :
    * assertThat(myOptional).isPresent();
    * assertThat(myOptional.get()).contains("foo");
-   * }</pre>
+   * }
    */
   public void hasValue(@Nullable Object expected) {
     if (expected == null) {

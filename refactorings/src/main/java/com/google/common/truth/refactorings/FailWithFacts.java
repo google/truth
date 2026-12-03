@@ -46,13 +46,13 @@ import org.jspecify.annotations.Nullable;
  * Migrates Truth subjects from the old {@code fail(String, Object)} to the new {@code
  * failWithActual(String, Object)}, tweaking verbs for the new grammar. For example:
  *
- * <pre>{@code
+ * {@snippet :
  * // Before:
  * fail("has foo", expected);
  *
  * // After:
  * failWithActual("expected to have foo", expected);
- * }</pre>
+ * }
  */
 @BugPattern(
     name = "FailWithFacts",

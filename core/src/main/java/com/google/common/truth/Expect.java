@@ -45,14 +45,14 @@ import org.junit.runners.model.Statement;
  *
  * <p>Usage:
  *
- * <pre>
- * {@code @Rule public final Expect expect = Expect.create();}
+ * {@snippet :
+ * @Rule public final Expect expect = Expect.create();
  *
- * {@code ...}
+ * ...
  *
- * {@code   expect.that(results).containsExactly(...);}
- * {@code   expect.that(errors).isEmpty();}
- * </pre>
+ *   expect.that(results).containsExactly(...);
+ *   expect.that(errors).isEmpty();
+ * }
  *
  * If both of the assertions above fail, the test will fail with an exception that contains
  * information about both.
