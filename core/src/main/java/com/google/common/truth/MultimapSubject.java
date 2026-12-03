@@ -227,9 +227,10 @@ public class MultimapSubject extends Subject {
    * Checks that the actual multimap contains precisely the same entries as the argument {@link
    * Multimap}.
    *
-   * <p>A subsequent call to {@link Ordered#inOrder} may be made if the caller wishes to verify that
-   * the two multimaps iterate fully in the same order. That is, their key sets iterate in the same
-   * order, and the value collections for each key iterate in the same order.
+   * <p>A subsequent call to {@link Ordered#inOrder} checks the iteration order of the keys and, for
+   * each key, the iteration order of its values. Entries for different keys may be interleaved
+   * differently. To check the full entry order, use {@code
+   * assertThat(actual.entries()).containsExactlyElementsIn(expected.entries()).inOrder()}.
    */
   @CanIgnoreReturnValue
   public final Ordered containsExactlyEntriesIn(@Nullable Multimap<?, ?> expected) {
@@ -291,10 +292,10 @@ public class MultimapSubject extends Subject {
   /**
    * Checks that the actual multimap contains at least the entries in the argument {@link Multimap}.
    *
-   * <p>A subsequent call to {@link Ordered#inOrder} may be made if the caller wishes to verify that
-   * the entries are present in the same order as given. That is, the keys are present in the given
-   * order in the key set, and the values for each key are present in the given order order in the
-   * value collections.
+   * <p>A subsequent call to {@link Ordered#inOrder} checks the relative order of the expected keys
+   * and, for each expected key, the relative order of its expected values. To check the relative
+   * order of the entries themselves, use {@code
+   * assertThat(actual.entries()).containsAtLeastElementsIn(expected.entries()).inOrder()}.
    */
   @CanIgnoreReturnValue
   public final Ordered containsAtLeastEntriesIn(@Nullable Multimap<?, ?> expected) {
@@ -335,6 +336,9 @@ public class MultimapSubject extends Subject {
   /**
    * Checks that the actual multimap contains exactly the given set of key/value pairs.
    *
+   * <p>A subsequent call to {@link Ordered#inOrder} checks order as described in {@link
+   * #containsExactlyEntriesIn(Multimap)}.
+   *
    * <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
    * key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!
    */
@@ -346,6 +350,9 @@ public class MultimapSubject extends Subject {
 
   /**
    * Checks that the actual multimap contains at least the given key/value pairs.
+   *
+   * <p>A subsequent call to {@link Ordered#inOrder} checks order as described in {@link
+   * #containsAtLeastEntriesIn(Multimap)}.
    *
    * <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
    * key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!
@@ -768,10 +775,8 @@ public class MultimapSubject extends Subject {
      * Checks that the actual multimap contains exactly the keys in the given multimap, mapping to
      * values that correspond to the values of the given multimap.
      *
-     * <p>A subsequent call to {@link Ordered#inOrder} may be made if the caller wishes to verify
-     * that the two Multimaps iterate fully in the same order. That is, their key sets iterate in
-     * the same order, and the corresponding value collections for each key iterate in the same
-     * order.
+     * <p>A subsequent call to {@link Ordered#inOrder} checks that corresponding entries appear in
+     * the same {@link Multimap#entries} iteration order, including entries with different keys.
      */
     @CanIgnoreReturnValue
     public Ordered containsExactlyEntriesIn(@Nullable Multimap<?, ? extends E> expected) {
@@ -812,10 +817,8 @@ public class MultimapSubject extends Subject {
      * Checks that the actual multimap contains at least the keys in the given multimap, mapping to
      * values that correspond to the values of the given multimap.
      *
-     * <p>A subsequent call to {@link Ordered#inOrder} may be made if the caller wishes to verify
-     * that the two Multimaps iterate fully in the same order. That is, their key sets iterate in
-     * the same order, and the corresponding value collections for each key iterate in the same
-     * order.
+     * <p>A subsequent call to {@link Ordered#inOrder} checks that the expected entries correspond,
+     * in order, to a subsequence of the actual {@link Multimap#entries} in iteration order.
      */
     @CanIgnoreReturnValue
     public Ordered containsAtLeastEntriesIn(@Nullable Multimap<?, ? extends E> expected) {
@@ -855,6 +858,9 @@ public class MultimapSubject extends Subject {
     /**
      * Checks that the actual multimap contains exactly the given set of key/value pairs.
      *
+     * <p>A subsequent call to {@link Ordered#inOrder} checks order as described in {@link
+     * #containsExactlyEntriesIn(Multimap)}.
+     *
      * <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
      * key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!
      */
@@ -873,6 +879,9 @@ public class MultimapSubject extends Subject {
 
     /**
      * Checks that the actual multimap contains at least the given key/value pairs.
+     *
+     * <p>A subsequent call to {@link Ordered#inOrder} checks order as described in {@link
+     * #containsAtLeastEntriesIn(Multimap)}.
      *
      * <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
      * key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!
