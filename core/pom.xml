@@ -9,6 +9,9 @@
   </parent>
   <artifactId>truth</artifactId>
   <name>Truth Core</name>
+  <description>
+    Truth is a library for performing assertions in tests. It makes your test assertions and failure messages more readable.
+  </description>
   <properties>
     <repo.root>${project.basedir}/..</repo.root>
   </properties>

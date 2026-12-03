@@ -24,11 +24,14 @@ import com.google.re2j.Pattern;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Truth subjects for re2j regular expressions.
+ * Subject for testing strings using <a href="https://github.com/google/re2j">RE2J</a> regular
+ * expressions.
  *
- * <p>Truth natively provides subjects for dealing with {@code java.util.regex} based regular
- * expressions. This class is intended to provide {@code com.google.re2j} analogues to those
- * methods.
+ * <p>Truth natively provides methods for testing strings using {@code java.util.regex} regular
+ * expressions. This class provides {@code com.google.re2j} analogues to those methods.
+ *
+ * <p>There is normally no reason to prefer this class over Truth's built-in {@code java.util.regex}
+ * support.
  */
 public final class Re2jSubjects {
   /**
