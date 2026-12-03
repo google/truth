@@ -215,10 +215,8 @@ corresponds to the given value.</div>
 <div class="block">Checks that the actual multimap contains exactly the keys in the given multimap, mapping to
 values that correspond to the values of the given multimap.
 
-<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> may be made if the caller wishes to verify
-that the two Multimaps iterate fully in the same order. That is, their key sets iterate in
-the same order, and the corresponding value collections for each key iterate in the same
-order.</div>
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks that corresponding entries appear in
+the same <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimap.html#entries()" class="external-link"><code>Multimap.entries()</code></a> iteration order, including entries with different keys.</div>
 </div>
 </section>
 </li>
@@ -231,10 +229,8 @@ order.</div>
 <div class="block">Checks that the actual multimap contains at least the keys in the given multimap, mapping to
 values that correspond to the values of the given multimap.
 
-<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> may be made if the caller wishes to verify
-that the two Multimaps iterate fully in the same order. That is, their key sets iterate in
-the same order, and the corresponding value collections for each key iterate in the same
-order.</div>
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks that the expected entries correspond,
+in order, to a subsequence of the actual <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimap.html#entries()" class="external-link"><code>Multimap.entries()</code></a> in iteration order.</div>
 </div>
 </section>
 </li>
@@ -247,6 +243,8 @@ order.</div>
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="#type-param-E" title="type parameter in MultimapSubject.UsingCorrespondence">E</a>&nbsp;v0,
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>...&nbsp;rest)</span></div>
 <div class="block">Checks that the actual multimap contains exactly the given set of key/value pairs.
+
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks order as described in <a href="#containsExactlyEntriesIn(com.google.common.collect.Multimap)"><code>containsExactlyEntriesIn(Multimap)</code></a>.
 
 <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
 key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!</div>
@@ -272,6 +270,8 @@ key/value pairs at compile time. Please make sure you provide varargs in key/val
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="#type-param-E" title="type parameter in MultimapSubject.UsingCorrespondence">E</a>&nbsp;v0,
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>...&nbsp;rest)</span></div>
 <div class="block">Checks that the actual multimap contains at least the given key/value pairs.
+
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks order as described in <a href="#containsAtLeastEntriesIn(com.google.common.collect.Multimap)"><code>containsAtLeastEntriesIn(Multimap)</code></a>.
 
 <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
 key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!</div>

@@ -562,9 +562,10 @@ the contract for its type.</div>
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Ordered.html" title="interface in com.google.common.truth">Ordered</a></span>&nbsp;<span class="element-name">containsExactlyEntriesIn</span><wbr><span class="parameters">(<a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimap.html" title="interface in com.google.common.collect" class="external-link">Multimap</a>&lt;?,<wbr>?&gt;&nbsp;expected)</span></div>
 <div class="block">Checks that the actual multimap contains precisely the same entries as the argument <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimap.html" title="interface in com.google.common.collect" class="external-link"><code>Multimap</code></a>.
 
-<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> may be made if the caller wishes to verify that
-the two multimaps iterate fully in the same order. That is, their key sets iterate in the same
-order, and the value collections for each key iterate in the same order.</div>
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks the iteration order of the keys and, for
+each key, the iteration order of its values. Entries for different keys may be interleaved
+differently. To check the full entry order, use <code>
+assertThat(actual.entries()).containsExactlyElementsIn(expected.entries()).inOrder()</code>.</div>
 </div>
 </section>
 </li>
@@ -576,10 +577,10 @@ order, and the value collections for each key iterate in the same order.</div>
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Ordered.html" title="interface in com.google.common.truth">Ordered</a></span>&nbsp;<span class="element-name">containsAtLeastEntriesIn</span><wbr><span class="parameters">(<a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimap.html" title="interface in com.google.common.collect" class="external-link">Multimap</a>&lt;?,<wbr>?&gt;&nbsp;expected)</span></div>
 <div class="block">Checks that the actual multimap contains at least the entries in the argument <a href="https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimap.html" title="interface in com.google.common.collect" class="external-link"><code>Multimap</code></a>.
 
-<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> may be made if the caller wishes to verify that
-the entries are present in the same order as given. That is, the keys are present in the given
-order in the key set, and the values for each key are present in the given order order in the
-value collections.</div>
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks the relative order of the expected keys
+and, for each expected key, the relative order of its expected values. To check the relative
+order of the entries themselves, use <code>
+assertThat(actual.entries()).containsAtLeastElementsIn(expected.entries()).inOrder()</code>.</div>
 </div>
 </section>
 </li>
@@ -603,6 +604,8 @@ value collections.</div>
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>...&nbsp;rest)</span></div>
 <div class="block">Checks that the actual multimap contains exactly the given set of key/value pairs.
 
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks order as described in <a href="#containsExactlyEntriesIn(com.google.common.collect.Multimap)"><code>containsExactlyEntriesIn(Multimap)</code></a>.
+
 <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
 key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!</div>
 </div>
@@ -617,6 +620,8 @@ key/value pairs at compile time. Please make sure you provide varargs in key/val
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>&nbsp;v0,
  <a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>...&nbsp;rest)</span></div>
 <div class="block">Checks that the actual multimap contains at least the given key/value pairs.
+
+<p>A subsequent call to <a href="Ordered.html#inOrder()"><code>Ordered.inOrder()</code></a> checks order as described in <a href="#containsAtLeastEntriesIn(com.google.common.collect.Multimap)"><code>containsAtLeastEntriesIn(Multimap)</code></a>.
 
 <p><b>Warning:</b> the use of varargs means that we cannot guarantee an equal number of
 key/value pairs at compile time. Please make sure you provide varargs in key/value pairs!</div>
