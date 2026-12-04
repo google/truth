@@ -148,7 +148,6 @@
     <module>core</module>
     <module>extensions</module>
   </modules>
-  <prerequisites><maven>3.1.1</maven></prerequisites>
   <developers>
     <developer>
       <id>cgruber</id>
