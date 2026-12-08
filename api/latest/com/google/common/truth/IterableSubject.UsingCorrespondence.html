@@ -290,7 +290,7 @@ fails.</div>
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html" title="annotation interface in org.jspecify.annotations" class="external-link">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>&nbsp;other)</span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" class="external-link"><code>Object.equals(Object)</code></a> is not supported on Truth subjects or intermediate
-    classes. If you are writing a test assertion (actual vs. expected), use methods liks
+    classes. If you are writing a test assertion (actual vs. expected), use methods like
     <a href="#containsExactlyElementsIn(java.lang.Iterable)"><code>containsExactlyElementsIn(Iterable)</code></a> instead.</div>
 </div>
 <dl class="notes">
@@ -355,8 +355,8 @@ fails. For example:
 </div>
 
 
-<p><b>Important</b>: The {code keyFunction} function must be able to accept both the actual
-and the unexpected elements, i.e. it must satisfy <code>Function&lt;? super A, ?&gt;</code> as well as
+<p><b>Important</b>: The <code>keyFunction</code> function must be able to accept both the actual
+and the expected elements, i.e. it must satisfy <code>Function&lt;? super A, ?&gt;</code> as well as
 <code>Function&lt;? super E, ?&gt;</code>. If that constraint is not met then a subsequent method may
 throw <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassCastException.html" title="class in java.lang" class="external-link"><code>ClassCastException</code></a>. Use the two-parameter overload if you need to specify
 different key functions for the actual and expected elements.

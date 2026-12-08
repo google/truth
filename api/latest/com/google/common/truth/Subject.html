@@ -553,9 +553,9 @@ getOnlyElement(actual.colors())</code>, you might call <code>check("onlyColor()"
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="StandardSubjectBuilder.html" title="class in com.google.common.truth">StandardSubjectBuilder</a></span>&nbsp;<span class="element-name">ignoreCheck</span>()</div>
 <div class="block">Begins a new call chain that ignores any failures. This is useful for subjects that normally
-delegate with to other subjects by using <a href="#check(java.lang.String,java.lang.Object...)"><code>check(String, Object...)</code></a> but have already reported a failure. In
-such cases it may still be necessary to return a <a href="Subject.html" title="class in com.google.common.truth"><code>Subject</code></a> instance even though any
-subsequent assertions are meaningless. For example, if a user chains together more <a href="ThrowableSubject.html#hasCauseThat()"><code>ThrowableSubject.hasCauseThat()</code></a> calls than the actual exception has causes, <code>hasCauseThat</code>
+delegate to other subjects by using <a href="#check(java.lang.String,java.lang.Object...)"><code>check(String, Object...)</code></a> but have already reported a failure. In such
+cases it may still be necessary to return a <a href="Subject.html" title="class in com.google.common.truth"><code>Subject</code></a> instance even though any subsequent
+assertions are meaningless. For example, if a user chains together more <a href="ThrowableSubject.html#hasCauseThat()"><code>ThrowableSubject.hasCauseThat()</code></a> calls than the actual exception has causes, <code>hasCauseThat</code>
 returns <code>ignoreCheck().that(... a dummy exception ...)</code>.</div>
 </div>
 </section>

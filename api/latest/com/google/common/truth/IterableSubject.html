@@ -941,8 +941,8 @@ for diffing. For example:
 
 where <code>actualFoos</code> is an <code>Iterable&lt;Foo&gt;</code>, <code>FooTestHelper.formatDiff</code> is a
 static method taking two <code>Foo</code> arguments and returning a <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link"><code>String</code></a>, <code>
-Foo.getId</code> is a no-arg instance method returning some kind of ID, and <code>foo1</code>, {code
-foo2}, and <code>foo3</code> are <code>Foo</code> instances.
+Foo.getId</code> is a no-arg instance method returning some kind of ID, and <code>foo1</code>, <code>
+foo2</code>, and <code>foo3</code> are <code>Foo</code> instances.
 
 <p>Unlike when using <a href="#comparingElementsUsing(com.google.common.truth.Correspondence)"><code>comparingElementsUsing(Correspondence)</code></a>, the elements are still compared using
 object equality, so this method does not affect whether a test passes or fails.
