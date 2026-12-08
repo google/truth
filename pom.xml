@@ -112,7 +112,7 @@
       <dependency>
         <groupId>com.google.errorprone</groupId>
         <artifactId>error_prone_annotations</artifactId>
-        <version>2.52.0</version>
+        <version>2.53.0</version>
       </dependency>
       <dependency>
         <groupId>com.google.protobuf</groupId>
@@ -297,7 +297,7 @@
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>animal-sniffer-maven-plugin</artifactId>
-          <version>1.29.1</version>
+          <version>1.29.2</version>
           <configuration>
             <annotations>com.google.common.truth.IgnoreJRERequirement</annotations>
             <signature>
