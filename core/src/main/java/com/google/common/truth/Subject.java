@@ -749,9 +749,9 @@ public class Subject {
 
   /**
    * Begins a new call chain that ignores any failures. This is useful for subjects that normally
-   * delegate with to other subjects by using {@link #check} but have already reported a failure. In
-   * such cases it may still be necessary to return a {@link Subject} instance even though any
-   * subsequent assertions are meaningless. For example, if a user chains together more {@link
+   * delegate to other subjects by using {@link #check} but have already reported a failure. In such
+   * cases it may still be necessary to return a {@link Subject} instance even though any subsequent
+   * assertions are meaningless. For example, if a user chains together more {@link
    * ThrowableSubject#hasCauseThat} calls than the actual exception has causes, {@code hasCauseThat}
    * returns {@code ignoreCheck().that(... a dummy exception ...)}.
    */
@@ -1160,9 +1160,9 @@ public class Subject {
   /**
    * Returns a "[key]: [actual value]" fact. This method should be rarely needed, since Truth
    * inserts a "but was" fact by default for assertions. (Furthermore, for cases in which we want an
-   * acatual-value fact but not as the <i>final</i> fact, where Truth puts the actual value by
-   * default, Truth offers {@link #butWas()}.) However, {@code actualValue} occasionally useful when
-   * the actual value should be identified by a different key than "but was."
+   * actual-value fact but not as the <i>final</i> fact, where Truth puts the actual value by
+   * default, Truth offers {@link #butWas()}.) However, {@code actualValue} is occasionally useful
+   * when the actual value should be identified by a different key than "but was."
    */
   // TODO(cpovirk): Consider giving this protected access, as with butWas() itself.
   final Fact actualValue(String key) {

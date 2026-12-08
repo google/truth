@@ -1015,7 +1015,7 @@ public class IterableSubject extends Subject {
    *
    * where {@code actualFoos} is an {@code Iterable<Foo>}, {@code FooTestHelper.formatDiff} is a
    * static method taking two {@code Foo} arguments and returning a {@link String}, {@code
-   * Foo.getId} is a no-arg instance method returning some kind of ID, and {@code foo1}, {code
+   * Foo.getId} is a no-arg instance method returning some kind of ID, and {@code foo1}, {@code
    * foo2}, and {@code foo3} are {@code Foo} instances.
    *
    * <p>Unlike when using {@link #comparingElementsUsing}, the elements are still compared using
@@ -1064,7 +1064,7 @@ public class IterableSubject extends Subject {
     /**
      * @throws UnsupportedOperationException always
      * @deprecated {@link Object#equals(Object)} is not supported on Truth subjects or intermediate
-     *     classes. If you are writing a test assertion (actual vs. expected), use methods liks
+     *     classes. If you are writing a test assertion (actual vs. expected), use methods like
      *     {@link #containsExactlyElementsIn(Iterable)} instead.
      */
     @DoNotCall(
@@ -1113,8 +1113,8 @@ public class IterableSubject extends Subject {
      *     .containsExactlyElementsIn(expectedRecords);
      * }
      *
-     * <p><b>Important</b>: The {code keyFunction} function must be able to accept both the actual
-     * and the unexpected elements, i.e. it must satisfy {@code Function<? super A, ?>} as well as
+     * <p><b>Important</b>: The {@code keyFunction} function must be able to accept both the actual
+     * and the expected elements, i.e. it must satisfy {@code Function<? super A, ?>} as well as
      * {@code Function<? super E, ?>}. If that constraint is not met then a subsequent method may
      * throw {@link ClassCastException}. Use the two-parameter overload if you need to specify
      * different key functions for the actual and expected elements.

@@ -328,9 +328,9 @@ public final class CorrespondenceSubclassToFactoryCall extends BugChecker
 
   /**
    * Finds all references to the name of the given type, excluding (a) when the name is defined
-   * (e.g, {@code public class MyCorrespondence}) and (b) calls to its constructor (e.g., {@code new
-   * MyCorrespondence()}). The goal is to find every reference that we aren't already modifying so
-   * that we can rewrite, e.g., fields of the given type.
+   * (e.g., {@code public class MyCorrespondence}) and (b) calls to its constructor (e.g., {@code
+   * new MyCorrespondence()}). The goal is to find every reference that we aren't already modifying
+   * so that we can rewrite, e.g., fields of the given type.
    */
   private static Set<Tree> findTypeReferences(Symbol classSymbol, VisitorState state) {
     Set<Tree> references = new HashSet<>();

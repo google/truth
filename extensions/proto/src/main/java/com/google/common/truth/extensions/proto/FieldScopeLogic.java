@@ -42,7 +42,7 @@ import java.util.List;
  * sub-types. There are two classes of sub-types:
  *
  * <ul>
- *   <li>Concrete subtypes, which implements specific rules and perform no delegation.
+ *   <li>Concrete subtypes, which implement specific rules and perform no delegation.
  *   <li>Compound subtypes, which combine one or more {@code FieldScopeLogic}s with specific
  *       operations.
  * </ul>

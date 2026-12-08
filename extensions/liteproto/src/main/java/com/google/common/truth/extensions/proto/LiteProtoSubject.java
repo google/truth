@@ -229,7 +229,7 @@ public class LiteProtoSubject extends Subject {
   /**
    * Returns an {@link IntegerSubject} on the serialized size of the MessageLite.
    *
-   * <p>Assertions can then be changed on the serialized size, to support checks such as {@code
+   * <p>Assertions can then be chained on the serialized size, to support checks such as {@code
    * assertThat(myProto).serializedSize().isAtLeast(16)}, etc.
    */
   @GwtIncompatible

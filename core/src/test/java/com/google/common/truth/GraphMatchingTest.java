@@ -293,7 +293,7 @@ public final class GraphMatchingTest {
 
       /**
        * Returns the size (i.e. the number of edges in) the current matching, which is guaranteed to
-       * be positive (not zer). Fails if this cursor is invalid.
+       * be positive (not zero). Fails if this cursor is invalid.
        */
       int size() {
         checkState(valid());

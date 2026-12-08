@@ -119,7 +119,7 @@ public class IterableOfProtosSubject<M extends Message> extends IterableSubject 
    *
    * <p>On assertions where it makes sense to do so, the elements are paired as follows: they are
    * keyed by {@code keyFunction}, and if an unexpected element and a missing element have the same
-   * non-null key then the they are paired up. (Elements with null keys are not paired.) The failure
+   * non-null key then they are paired up. (Elements with null keys are not paired.) The failure
    * message will show paired elements together, and a diff will be shown.
    *
    * <p>The expected elements given in the assertion should be uniquely keyed by {@code

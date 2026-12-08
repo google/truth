@@ -226,7 +226,7 @@ public final class DoubleSubject extends ComparableSubject<Double> {
 
   /**
    * Asserts that the actual value is not exactly equal to the given value, with equality defined as
-   * by {link Double#equals}. See {@link #isEqualTo} for advice on when exact equality is
+   * by {@link Double#equals}. See {@link #isEqualTo} for advice on when exact equality is
    * recommended. Use {@link #isNotWithin} for an assertion with a tolerance.
    *
    * <p><b>Note:</b> The assertion {@code isNotEqualTo(0.0)} passes for {@code -0.0}, and vice
