@@ -61,12 +61,11 @@ final class Platform {
   static boolean matches(String actual, String regex) {
     /*
      * When String.matches checks for a match, it will use a NativeRegExp to search for (roughly)
-     * /^regex$/. But before that, we create a NativeRegExp inputs for just /regex/. That performs a
-     * syntax check on the user's input, so the message from any syntax error will show the user's
-     * input.
+     * /^regex$/. But before that, we compile and test just /regex/. That performs a syntax check
+     * on the user's input (so any syntax error shows the user's input) without being dead-code
+     * eliminated by JSCompiler.
      */
-    NativeRegExp unused = new NativeRegExp(regex);
-    return actual.matches(regex);
+    return compile(regex).test(actual) && actual.matches(regex);
   }
 
   static void cleanStackTrace(Throwable throwable) {
