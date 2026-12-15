@@ -327,6 +327,32 @@ public class Subject {
     }
   }
 
+  /**
+   * Checks that the value under test has exactly the given runtime class.
+   *
+   * <p>For primitive values, pass the class of the boxed value, such as {@code Integer.class} for
+   * {@code int}.
+   */
+  public void isExactlyInstanceOf(@Nullable Class<?> clazz) {
+    if (clazz == null) {
+      failWithoutActual(
+          simpleFact("could not check the exact class because the expected class was null"),
+          actualValue("value to check was"));
+      return;
+    }
+    if (actual == null) {
+      failWithActual("expected exact class", longName(clazz));
+      return;
+    }
+    Class<?> actualClass = actual.getClass();
+    if (actualClass != clazz) {
+      failWithoutActual(
+          fact("expected exact class", longName(clazz)),
+          fact("but was instance of", longName(actualClass)),
+          actualValue("with value"));
+    }
+  }
+
   /** Checks that the value under test is not an instance of the given class. */
   public void isNotInstanceOf(@Nullable Class<?> clazz) {
     if (clazz == null) {

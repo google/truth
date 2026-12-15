@@ -83,6 +83,18 @@ public class TruthGwtTest extends com.google.gwt.junit.client.GWTTestCase {
     assertThat("blah").doesNotContainMatch("oh");
   }
 
+  public void testIsExactlyInstanceOf() {
+    ArrayList<String> actual = new ArrayList<>();
+    assertThat(actual).isExactlyInstanceOf(ArrayList.class);
+
+    try {
+      assertThat(actual).isExactlyInstanceOf(AbstractList.class);
+    } catch (AssertionError expected) {
+      return;
+    }
+    assert_().withMessage("Should have thrown an assertion error").fail();
+  }
+
   public void testString_matchesFail() {
     try {
       assertThat("blah").matches("b[lu]+h");
