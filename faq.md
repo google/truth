@@ -365,6 +365,17 @@ You should always use the latter instead of the former.
 Tip: Any time you see a *literal value* or *constant* inside the `assertThat`
 call, you should stop and try to write the *inverse assertion*.
 
+## Does `isEqualTo` test my implementation of `equals`? {#testing-equals}
+
+No. Given `Number actual = Integer.valueOf(10);`,
+`assertThat(actual).isEqualTo(10L)` passes because Truth [compares these
+numbers by value](comparison#puzzler-answers). If you also expect a `Long`,
+add `assertThat(actual).isInstanceOf(Long.class)` to catch the mismatch.
+
+To check this specific call, use `assertThat(actual.equals(10L)).isFalse()`.
+To test the full `equals` contract, use a utility like Guava's
+[`EqualsTester`](https://www.javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html).
+
 ## How do I compare floating point numbers with Truth? {#floating-point}
 
 See the [floating point comparisons](floating_point). For example:
