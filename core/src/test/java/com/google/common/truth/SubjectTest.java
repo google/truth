@@ -568,6 +568,66 @@ public class SubjectTest {
   }
 
   @Test
+  public void isExactlyInstanceOfExactClass() {
+    assertThat(new IllegalArgumentException()).isExactlyInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  public void isExactlyInstanceOfRejectsSubclass() {
+    NumberFormatException actual = new NumberFormatException("invalid number");
+    AssertionError failure =
+        expectFailure(
+            whenTesting ->
+                whenTesting.that(actual).isExactlyInstanceOf(IllegalArgumentException.class));
+
+    assertFailureKeys(failure, "expected exact class", "but was instance of", "with value");
+    assertFailureValue(failure, "expected exact class", "IllegalArgumentException");
+    assertFailureValue(failure, "but was instance of", "NumberFormatException");
+    assertFailureValue(failure, "with value", actual.toString());
+    assertThat(failure.getCause()).isSameInstanceAs(actual);
+  }
+
+  @Test
+  public void isExactlyInstanceOfChecksExactArrayClass() {
+    String[] actual = {"a"};
+    assertThat(actual).isExactlyInstanceOf(String[].class);
+    expectFailure(whenTesting -> whenTesting.that(actual).isExactlyInstanceOf(Object[].class));
+  }
+
+  @Test
+  public void isExactlyInstanceOfRejectsNullValue() {
+    AssertionError failure =
+        expectFailure(
+            whenTesting -> whenTesting.that((Object) null).isExactlyInstanceOf(String.class));
+
+    assertFailureKeys(failure, "expected exact class", "but was");
+    assertFailureValue(failure, "expected exact class", "String");
+    assertFailureValue(failure, "but was", "null");
+  }
+
+  @Test
+  public void isExactlyInstanceOfRejectsNullClass() {
+    AssertionError failure =
+        expectFailure(whenTesting -> whenTesting.that("value").isExactlyInstanceOf(null));
+
+    assertFailureKeys(
+        failure,
+        "could not check the exact class because the expected class was null",
+        "value to check was");
+    assertFailureValue(failure, "value to check was", "value");
+  }
+
+  @Test
+  public void isExactlyInstanceOfRequiresBoxedClassForPrimitives() {
+    assertThat(1).isExactlyInstanceOf(Integer.class);
+
+    AssertionError failure =
+        expectFailure(whenTesting -> whenTesting.that(1).isExactlyInstanceOf(int.class));
+    assertFailureValue(failure, "expected exact class", "int");
+    assertFailureValue(failure, "but was instance of", "Integer");
+  }
+
+  @Test
   public void isNotInstanceOfUnrelatedClass() {
     assertThat("a").isNotInstanceOf(Long.class);
   }
